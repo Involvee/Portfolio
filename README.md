@@ -21,8 +21,3 @@ npm run dev
 - `src/components`: header, footer, icons and the 3D rings (`ringsScene.js`).
 - `src/motion`: everything that moves. `useMotion` runs animations only when motion is allowed and cleans them up, `reveals.js` holds the shared effects, `PointerEffects` drives the cursor, magnetic buttons, tilt and glow through data attributes.
 - `src/assets/work`: screenshots in WebP.
-
-## Add a project
-
-1. Put a 1200px wide page screenshot and an 800x500 cover into `src/assets/work`.
-2. Add an object to `src/data/projects.js`. Its page opens at `#work-<id>`.
