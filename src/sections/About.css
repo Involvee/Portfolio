@@ -1,0 +1,71 @@
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(0, 3.4fr);
+  gap: 32px clamp(28px, 3.5vw, 56px);
+  align-items: center;
+}
+
+.about__frame {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 4px var(--cut) 4px var(--cut);
+}
+
+/* Taller than the frame, so the parallax never shows an edge. */
+.about__layer {
+  height: 118%;
+  margin-top: -5.6%;
+}
+
+.about__layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about__text h2 {
+  margin-bottom: 18px;
+}
+
+.about__facts {
+  display: grid;
+  gap: 26px;
+  padding: 32px clamp(20px, 2.4vw, 36px);
+}
+
+.about__facts li {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  color: var(--soft);
+  font-size: 15px;
+}
+
+.about__facts svg {
+  flex: none;
+  width: 30px;
+  color: var(--accent);
+}
+
+.about__facts strong {
+  display: block;
+  color: #fff;
+  font: 400 22px/1.3 var(--display);
+}
+
+@media (max-width: 1080px) {
+  .about {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .about__facts {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .about {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

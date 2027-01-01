@@ -1,0 +1,21 @@
+.tech-icon {
+  --draw: 1;
+  --fill: 1;
+  width: 40px;
+  height: 40px;
+  overflow: visible;
+}
+
+.tech-icon__fill {
+  fill: currentColor;
+  opacity: var(--fill);
+}
+
+.tech-icon__line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.6;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--draw));
+  opacity: calc(1 - var(--fill));
+}

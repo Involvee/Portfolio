@@ -1,0 +1,296 @@
+:root {
+  color-scheme: dark;
+  --bg: #070912;
+  --card: #0d101c;
+  --brand: #4a4f6a;
+  --accent: #8d96cc;
+  --light: #c8ceff;
+  --ink: #f1f3ff;
+  --soft: #a6abc6;
+  --line: rgb(141 150 204 / 24%);
+  --display: 'Goldman', 'Inter Variable', system-ui, sans-serif;
+  --text: 'Inter Variable', system-ui, sans-serif;
+  --gutter: max(20px, 4vw, (100vw - 1360px) / 2);
+  --cut: 20px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 var(--text);
+  overflow-x: clip;
+}
+
+#root {
+  position: relative;
+}
+
+main:focus {
+  outline: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: clamp(27px, 2.7vw, 38px);
+}
+
+h3 {
+  font-size: 19px;
+}
+
+h1 em,
+h2 em {
+  display: block;
+  color: #7a83bb;
+  font-style: normal;
+}
+
+p {
+  max-width: 60ch;
+  color: var(--soft);
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 5px;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+:focus-visible {
+  outline: 2px solid var(--light);
+  outline-offset: 3px;
+}
+
+/* Room for descenders inside the masks that SplitText puts around lines. */
+.split-line {
+  padding-bottom: 0.14em;
+}
+
+.split-line-mask {
+  margin-bottom: -0.14em;
+}
+
+.section {
+  position: relative;
+  padding: clamp(44px, 5vw, 76px) var(--gutter);
+}
+
+.eyebrow {
+  margin-bottom: 12px;
+  color: var(--accent);
+  font: 400 14px/1.4 var(--display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Section head on the left, content on the right. */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 290px) minmax(0, 1fr);
+  gap: 32px clamp(28px, 3.5vw, 56px);
+}
+
+.split__head p:last-of-type {
+  margin-top: 16px;
+}
+
+/* Thin line on top of a section, with the same cut as the panels. */
+.rule {
+  position: absolute;
+  top: 0;
+  right: var(--gutter);
+  left: calc(var(--gutter) - 20px);
+  height: 1px;
+  background: linear-gradient(90deg, var(--line), var(--line) 70%, transparent);
+}
+
+/*
+ * Panel with cut corners. The element itself is the border and ::before is the fill, one pixel
+ * smaller, so the light that follows the pointer can shine along the border.
+ */
+.panel {
+  --mx: -600px;
+  --my: -600px;
+  --shape: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(280px circle at var(--mx) var(--my), var(--light), transparent 70%), #242840;
+  clip-path: var(--shape);
+}
+
+.panel::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 1px;
+  background:
+    radial-gradient(360px circle at var(--mx) var(--my), rgb(122 131 200 / 20%), transparent 70%),
+    linear-gradient(150deg, #10131f, #0a0c16);
+  clip-path: var(--shape);
+}
+
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 26px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #626a9b;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+  font: 500 15px/1.2 var(--text);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Fill that rises on hover. */
+.button::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(#6d76ad, #565e90);
+  transform: translateY(102%);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.button--main::before {
+  transform: none;
+}
+
+.button--main::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / 32%), transparent 65%);
+  transform: translateX(-100%);
+}
+
+.button svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .button:hover::before {
+    transform: none;
+  }
+
+  .button--main:hover::after {
+    transform: translateX(100%);
+    transition: transform 0.8s ease;
+  }
+
+  .button:hover svg {
+    transform: translate(var(--arrow, 4px, 0));
+  }
+}
+
+/* Text link with an underline that redraws itself. */
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 12px) / 100% 1px no-repeat;
+  font-size: 15px;
+  text-decoration: none;
+  transition: background-size 0.45s ease, color 0.3s ease;
+}
+
+.link svg {
+  width: 13px;
+  height: 13px;
+}
+
+.link:hover {
+  background-position: 100% calc(50% + 12px);
+  background-size: 0% 1px;
+  color: var(--light);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tags li {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #1a1e31;
+  color: #c3c8e2;
+  font-size: 13px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 30;
+  top: 12px;
+  left: 12px;
+  padding: 12px 18px;
+  background: #fff;
+  color: var(--bg);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+@media (max-width: 900px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

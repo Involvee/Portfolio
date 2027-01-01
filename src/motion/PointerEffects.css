@@ -1,0 +1,80 @@
+.cursor {
+  display: none;
+}
+
+.has-cursor .cursor {
+  display: block;
+}
+
+.has-cursor,
+.has-cursor * {
+  cursor: none !important;
+}
+
+.has-cursor :is(input, textarea) {
+  cursor: text !important;
+}
+
+.cursor__dot,
+.cursor__ring {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.cursor__dot::before,
+.cursor__ring::before {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+
+.cursor__dot::before {
+  width: 6px;
+  height: 6px;
+  background: #fff;
+  transition: scale 0.3s ease;
+}
+
+.cursor__ring::before {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgb(174 182 232 / 70%);
+  transition: scale 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.4s ease, opacity 0.3s ease;
+}
+
+.cursor__ring span {
+  position: absolute;
+  color: #0a0c18;
+  font-size: 13px;
+  font-weight: 600;
+  translate: -50% -50%;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.cursor--active .cursor__ring::before {
+  background: rgb(174 182 232 / 16%);
+  scale: 1.5;
+}
+
+.cursor--label .cursor__ring::before {
+  background: #c8ceff;
+  scale: 2;
+}
+
+.cursor--label .cursor__ring span {
+  opacity: 1;
+}
+
+.cursor--label .cursor__dot::before {
+  scale: 0;
+}
+
+
+.cursor--text :is(.cursor__ring, .cursor__dot)::before {
+  opacity: 0;
+}

@@ -1,0 +1,125 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: min(100svh, 860px);
+  padding: 110px var(--gutter) 72px;
+  overflow: hidden;
+}
+
+.hero__grid {
+  position: absolute;
+  inset: 0 0 0 45%;
+  background:
+    linear-gradient(90deg, rgb(141 150 204 / 9%) 1px, transparent 1px) 0 0 / 88px 88px,
+    linear-gradient(rgb(141 150 204 / 9%) 1px, transparent 1px) 0 0 / 88px 88px;
+  mask-image: radial-gradient(closest-side, #000, transparent);
+}
+
+.hero .rings {
+  position: absolute;
+  inset: 40px calc(var(--gutter) - 60px) 10px 42%;
+}
+
+.hero__horizon {
+  position: absolute;
+  inset: auto 0 -300px 28%;
+  height: 340px;
+  border-top: 2px solid rgb(174 182 232 / 80%);
+  border-radius: 50%;
+  background: radial-gradient(60% 34% at 50% 0, rgb(106 115 180 / 34%), transparent);
+  mask:
+    linear-gradient(90deg, transparent, #000 45% 55%, transparent),
+    linear-gradient(#000, transparent 44px);
+  mask-composite: intersect;
+}
+
+.hero__text {
+  position: relative;
+  max-width: 640px;
+}
+
+.hero__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: #d5d9ee;
+  font-size: 14px;
+}
+
+.hero__status i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3fcf8e;
+}
+
+.hero h1 {
+  margin: 22px 0 20px;
+  font-size: clamp(35px, 5vw, 70px);
+  line-height: 1.04;
+}
+
+.hero__lead {
+  max-width: 40ch;
+  font-size: clamp(17px, 1.4vw, 20px);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.hero__motto {
+  position: absolute;
+  top: 130px;
+  right: var(--gutter);
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.hero__motto svg {
+  width: 26px;
+  margin: 0 auto 10px;
+  color: var(--accent);
+}
+
+@media (max-width: 1240px) {
+  .hero__motto {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    padding-bottom: 24px;
+  }
+
+  .hero__grid {
+    inset: 40% 0 0;
+  }
+
+  .hero .rings {
+    position: relative;
+    inset: auto;
+    order: 1;
+    flex: none;
+    height: min(88vw, 460px);
+    margin-top: 12px;
+  }
+
+  .hero__text {
+    z-index: 1;
+  }
+}

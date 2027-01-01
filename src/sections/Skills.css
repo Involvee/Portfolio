@@ -1,0 +1,62 @@
+.skills {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.skill {
+  --cut: 16px;
+  height: 100%;
+  padding: 24px 20px;
+}
+
+.skill h3 {
+  margin: 22px 0 10px;
+  font-size: 17px;
+}
+
+.skill p {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+@media (max-width: 1180px) {
+  .skills {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .skills li {
+    grid-column: span 2;
+  }
+
+  .skills li:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 600px) {
+  .skills {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .skills li,
+  .skills li:nth-child(n + 4) {
+    grid-column: auto;
+  }
+
+  .skill {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    column-gap: 18px;
+    align-items: center;
+    padding: 18px;
+  }
+
+  .skill h3 {
+    margin: 0 0 4px;
+  }
+
+  .skill .tech-icon {
+    grid-row: span 2;
+  }
+}
